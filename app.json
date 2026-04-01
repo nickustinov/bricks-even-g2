@@ -1,8 +1,20 @@
 {
-  "package_id": "com.nickustinov.arkanoid",
-  "name": "arkanoid",
+  "package_id": "com.nickustinov.bricks",
+  "name": "Bricks",
   "version": "1.0.0",
-  "description": "Arkanoid game for Even G2 smart glasses",
+  "edition": "202601",
+  "description": "Bricks game for Even G2 smart glasses",
   "author": "nickustinov",
-  "entrypoint": "index.html"
+  "entrypoint": "index.html",
+  "min_app_version": "0.1.0",
+  "min_sdk_version": "0.0.9",
+  "supported_languages": ["en"],
+  "tagline": "Classic brick-breaking game for Even G2 smart glasses",
+  "permissions": [
+    {
+      "name": "network",
+      "desc": "n/a",
+      "whitelist": []
+    }
+  ]
 }

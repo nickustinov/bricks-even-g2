@@ -47,7 +47,7 @@ async function loadImage(url: string, name: string): Promise<number[] | null> {
     const buf = await res.arrayBuffer()
     return Array.from(new Uint8Array(buf))
   } catch {
-    appendEventLog(`Arkanoid: failed to load ${name}`)
+    appendEventLog(`Bricks: failed to load ${name}`)
     return null
   }
 }
@@ -82,19 +82,12 @@ type PageMode = 'splash' | 'game' | 'gameover'
 let currentPage: PageMode = 'splash'
 
 function splashText(): string {
-  const parts: string[] = []
-  if (game.highScore > 0) parts.push(`Best: ${game.highScore}`)
-  parts.push('Tap to start')
-  parts.push('Swipe to move')
-  return parts.join(' \u00B7 ')
+  return `Best: ${game.highScore} \u00B7 Tap to start \u00B7 Swipe to move`
 }
 
 function gameOverText(): string {
   const label = game.won ? 'You win!' : `Score: ${game.score}`
-  const parts = [label]
-  if (game.highScore > 0) parts.push(`Best: ${game.highScore}`)
-  parts.push('Tap to play again')
-  return parts.join(' \u00B7 ')
+  return `${label} \u00B7 Best: ${game.highScore} \u00B7 Tap to play again`
 }
 
 function buildImagePage(text: string, textX: number): object {
@@ -297,5 +290,5 @@ export async function showSplash(): Promise<void> {
 export async function initDisplay(): Promise<void> {
   await loadImages()
   await setupSplashPage()
-  appendEventLog('Arkanoid: display initialized')
+  appendEventLog('Bricks: display initialized')
 }

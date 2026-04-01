@@ -16,34 +16,34 @@ function withTimeout<T>(promise: Promise<T>, timeoutMs: number): Promise<T> {
   })
 }
 
-export function createArkanoidActions(setStatus: SetStatus): AppActions {
+export function createBricksActions(setStatus: SetStatus): AppActions {
   let connected = false
 
   return {
     async connect() {
-      setStatus('Arkanoid: connecting to Even bridge...')
-      appendEventLog('Arkanoid: connect requested')
+      setStatus('Bricks: connecting to Even bridge...')
+      appendEventLog('Bricks: connect requested')
 
       try {
         const bridge = await withTimeout(waitForEvenAppBridge(), 6000)
         await initApp(bridge)
         connected = true
-        setStatus('Arkanoid: connected. Tap to start!')
-        appendEventLog('Arkanoid: connected to bridge')
+        setStatus('Bricks: connected. Tap to start!')
+        appendEventLog('Bricks: connected to bridge')
       } catch (err) {
-        console.error('[arkanoid] connect failed', err)
-        setStatus('Arkanoid: bridge not found.')
-        appendEventLog('Arkanoid: connection failed')
+        console.error('[bricks] connect failed', err)
+        setStatus('Bricks: bridge not found.')
+        appendEventLog('Bricks: connection failed')
       }
     },
 
     async action() {
       if (!connected) {
-        setStatus('Arkanoid: not connected')
+        setStatus('Bricks: not connected')
         return
       }
       startGame()
-      setStatus('Arkanoid: new game!')
+      setStatus('Bricks: new game!')
     },
   }
 }

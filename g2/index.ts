@@ -1,13 +1,13 @@
-import { createArkanoidActions } from './main'
+import { createBricksActions } from './main'
 import type { AppModule } from '../_shared/app-types'
 
 export const app: AppModule = {
-  id: 'arkanoid',
-  name: 'Arkanoid',
-  pageTitle: 'Arkanoid',
+  id: 'bricks',
+  name: 'Bricks',
+  pageTitle: 'Bricks',
   autoConnect: true,
-  initialStatus: 'Arkanoid ready',
-  createActions: createArkanoidActions,
+  initialStatus: 'Bricks ready',
+  createActions: createBricksActions,
 }
 
 export default app
