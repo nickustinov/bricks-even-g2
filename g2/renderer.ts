@@ -156,14 +156,10 @@ async function setupGameOverPage(): Promise<void> {
   await pushImage(gameoverBytes)
 }
 
-function scoreText(): string {
-  return `Score: ${game.score}  \u00B7  Best: ${game.highScore}  \u00B7  \u2665${game.lives}`
-}
-
 async function setupGamePage(initialContent: string): Promise<void> {
   if (!bridge) return
   const config = {
-    containerTotalNum: 3,
+    containerTotalNum: 2,
     textObject: [
       new TextContainerProperty({
         containerID: 1,
@@ -189,17 +185,6 @@ async function setupGamePage(initialContent: string): Promise<void> {
         borderWidth: 1,
         borderColor: 10,
         borderRadius: 4,
-      }),
-      new TextContainerProperty({
-        containerID: 3,
-        containerName: 'score',
-        content: scoreText(),
-        xPosition: 8,
-        yPosition: 0,
-        width: DISPLAY_WIDTH - 8,
-        height: 32,
-        isEventCapture: 0,
-        paddingLength: 0,
       }),
     ],
   }
@@ -282,27 +267,16 @@ export async function pushFrame(): Promise<void> {
       return
     }
 
-    // Game page – update grid and score
-    await Promise.all([
-      bridge.textContainerUpgrade(
-        new TextContainerUpgrade({
-          containerID: 2,
-          containerName: 'screen',
-          contentOffset: 0,
-          contentLength: 2000,
-          content: renderGrid(),
-        }),
-      ),
-      bridge.textContainerUpgrade(
-        new TextContainerUpgrade({
-          containerID: 3,
-          containerName: 'score',
-          contentOffset: 0,
-          contentLength: 200,
-          content: scoreText(),
-        }),
-      ),
-    ])
+    // Game page – update grid
+    await bridge.textContainerUpgrade(
+      new TextContainerUpgrade({
+        containerID: 2,
+        containerName: 'screen',
+        contentOffset: 0,
+        contentLength: 2000,
+        content: renderGrid(),
+      }),
+    )
   } finally {
     pushInFlight = false
   }
