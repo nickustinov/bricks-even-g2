@@ -19,6 +19,7 @@ export type GameState = {
   running: boolean
   over: boolean
   won: boolean
+  quit: boolean
   highScore: number
 }
 
@@ -48,6 +49,7 @@ export function resetGame(): void {
   game.running = true
   game.over = false
   game.won = false
+  game.quit = false
   attachBall()
 }
 
@@ -66,6 +68,7 @@ export const game: GameState = {
   running: false,
   over: false,
   won: false,
+  quit: false,
   highScore: 0,
 }
 
